@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "traveloo", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
+    { "name": "taxicorner", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "H:/Projects/taxicorner", "run", "dev", "--", "-p", "3100"], "port": 3100 }
+  ]
+}
