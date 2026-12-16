@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, BedDouble, Building2, CalendarDays, Check, Credi
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import Photo from "@/components/Photo";
 import { addBooking, fmtDate, isoDate, nightsBetween, type Booking } from "@/lib/bookings";
 import type { Hotel } from "@/lib/data";
 import clsx from "clsx";
@@ -151,8 +152,7 @@ export default function BookingFlow({ hotel }: { hotel: Hotel }) {
                             i === roomIdx ? "bg-brand-50 ring-2 ring-brand-600" : "ring-ink/10 hover:ring-brand-400"
                           )}
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={r.image} alt="" className="h-16 w-20 rounded-xl object-cover" />
+                          <Photo src={r.image} alt="" sizes="80px" className="relative h-16 w-20 rounded-xl" />
                           <span className="flex-1">
                             <span className="block font-semibold">{r.name}</span>
                             <span className="text-xs text-ink/55">{r.beds} · up to {r.guests} guests</span>
@@ -250,8 +250,7 @@ export default function BookingFlow({ hotel }: { hotel: Hotel }) {
         {/* Summary */}
         <aside>
           <div className="sticky top-28 overflow-hidden rounded-3xl bg-white ring-1 ring-ink/5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={hotel.images[0]} alt="" className="h-44 w-full object-cover" />
+            <Photo src={hotel.images[0]} alt="" sizes="(min-width: 1024px) 380px, 100vw" priority className="relative h-44 w-full" />
             <div className="p-6">
               <h3 className="font-display text-xl font-semibold">{hotel.name}</h3>
               <p className="mt-1 flex items-center gap-1 text-sm text-ink/55"><MapPin className="h-3.5 w-3.5" /> {hotel.city}, {hotel.country}</p>

@@ -53,7 +53,7 @@ export function Stagger({ children, className }: { children: React.ReactNode; cl
 }
 
 /** Splits text into words that slide up one after another. */
-export function SplitText({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+export function SplitText({ text, className, delay = 0, play = true }: { text: string; className?: string; delay?: number; play?: boolean }) {
   return (
     <span className={className} aria-label={text}>
       {text.split(" ").map((word, i) => (
@@ -61,7 +61,7 @@ export function SplitText({ text, className, delay = 0 }: { text: string; classN
           <motion.span
             className="inline-block"
             initial={{ y: "110%" }}
-            animate={{ y: 0 }}
+            animate={play ? { y: 0 } : undefined}
             transition={{ duration: 0.9, delay: delay + i * 0.07, ease }}
           >
             {word}&nbsp;

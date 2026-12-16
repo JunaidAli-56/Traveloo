@@ -2,10 +2,12 @@
 
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, BadgeDollarSign, Headphones, MapPin, Quote, ShieldCheck, Sparkles, Star } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Counter from "@/components/Counter";
 import HotelCard from "@/components/HotelCard";
+import Photo from "@/components/Photo";
 import { Reveal, Stagger, fadeUp } from "@/components/Reveal";
 import { destinations, hotels, img, testimonials } from "@/lib/data";
 
@@ -51,8 +53,7 @@ export function Destinations() {
         {destinations.map((d, i) => (
           <motion.div key={d.name} variants={fadeUp} className={i % 2 ? "lg:mt-12" : ""}>
             <Link href={`/hotels?q=${encodeURIComponent(d.name)}`} className="group relative block aspect-[3/4] overflow-hidden rounded-3xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={d.image} alt={d.name} className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-smooth)] group-hover:scale-110" />
+              <Photo src={d.image} alt={d.name} sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="absolute inset-0" imgClassName="ease-[var(--ease-smooth)] group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                 <p className="flex items-center gap-1 text-sm text-white/75"><MapPin className="h-3.5 w-3.5" /> {d.country}</p>
@@ -141,7 +142,9 @@ export function WhyUs() {
       <div className="grid items-center gap-16 lg:grid-cols-2">
         <div className="relative">
           <motion.div style={{ rotate }} className="absolute inset-8 rounded-[40%] bg-gradient-to-br from-brand-200 to-brand-50 blur-2xl" />
-          <motion.img style={{ y }} src="/images/hero.png" alt="Traveller with a backpack exploring new worlds" className="relative mx-auto w-full max-w-lg" />
+          <motion.div style={{ y }} className="relative mx-auto w-full max-w-lg">
+            <Image src="/images/hero.png" alt="Traveller with a backpack exploring new worlds" width={687} height={654} sizes="(min-width: 640px) 512px, 100vw" className="h-auto w-full" />
+          </motion.div>
           <motion.div
             animate={{ y: [0, -14, 0], rotate: [0, 3, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -224,13 +227,13 @@ export function Guides() {
             <Link href="/hotels" className="btn-accent mt-8">Find your stay <ArrowRight className="h-4 w-4" /></Link>
           </Reveal>
           <Reveal delay={0.2}>
-            <motion.img
+            <motion.div
               animate={{ y: [0, -16, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              src="/images/guides.png"
-              alt="Illustrated travel guide"
-              className="mx-auto w-full max-w-md drop-shadow-2xl"
-            />
+              className="mx-auto w-full max-w-md"
+            >
+              <Image src="/images/guides.png" alt="Illustrated travel guide" width={599} height={542} sizes="(min-width: 640px) 448px, 100vw" className="h-auto w-full drop-shadow-2xl" />
+            </motion.div>
           </Reveal>
         </div>
       </div>
@@ -268,8 +271,7 @@ export function Testimonials() {
 
       <div className="relative mt-12 grid min-h-[340px] gap-10 overflow-hidden rounded-[40px] bg-white p-8 shadow-sm ring-1 ring-ink/5 sm:p-12 lg:grid-cols-[1fr_1.5fr]">
         <div className="relative hidden overflow-hidden rounded-3xl lg:block">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/testimonial.png" alt="" className="h-full w-full object-cover" />
+          <Photo src="/images/testimonial.png" alt="" sizes="460px" className="absolute inset-0" imgClassName="object-top" />
         </div>
         <AnimatePresence mode="wait" custom={dir}>
           <motion.div
@@ -289,8 +291,7 @@ export function Testimonials() {
             </div>
             <p className="mt-5 font-display text-2xl leading-snug sm:text-3xl">&ldquo;{t.quote}&rdquo;</p>
             <div className="mt-8 flex items-center gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={t.avatar} alt={t.name} className="h-14 w-14 rounded-full object-cover ring-4 ring-brand-50" />
+              <Photo src={t.avatar} alt={t.name} sizes="56px" className="relative h-14 w-14 rounded-full ring-4 ring-brand-50" />
               <div>
                 <p className="font-semibold">{t.name}</p>
                 <p className="text-sm text-ink/55">{t.role}</p>
@@ -313,8 +314,7 @@ export function Cta() {
     <section className="container-x">
       <Reveal>
         <div className="relative overflow-hidden rounded-[40px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={img("1469474968028-56623f02e42e", 1800)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <Photo src={img("1469474968028-56623f02e42e")} alt="" sizes="(min-width: 1280px) 1216px, 100vw" className="absolute inset-0" />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-900/60 to-transparent" />
           <div className="relative max-w-xl px-8 py-20 text-white sm:px-14">
             <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">Your next adventure is one click away</h2>

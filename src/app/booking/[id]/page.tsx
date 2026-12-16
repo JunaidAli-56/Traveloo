@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getHotel, hotels } from "@/lib/data";
+import { BookingSkeleton } from "@/components/Skeletons";
 import BookingFlow from "./BookingFlow";
 
 export function generateStaticParams() {
@@ -13,7 +14,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
   const hotel = getHotel((await params).id);
   if (!hotel) notFound();
   return (
-    <Suspense>
+    <Suspense fallback={<BookingSkeleton />}>
       <BookingFlow hotel={hotel} />
     </Suspense>
   );

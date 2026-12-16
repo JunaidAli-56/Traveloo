@@ -4,14 +4,17 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Play, ShieldCheck, Star } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
+import Photo from "@/components/Photo";
 import { SplitText } from "@/components/Reveal";
 import SearchBar from "@/components/SearchBar";
 import { img } from "@/lib/data";
+import { useIntroDone } from "@/lib/intro";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const ready = useIntroDone(); // entrance animations wait for the intro loader
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.3]);
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
@@ -22,23 +25,28 @@ export default function Hero() {
     <section ref={ref} className="relative px-3 pt-24">
       <motion.div
         initial={{ clipPath: "inset(8% 8% 8% 8% round 48px)" }}
-        animate={{ clipPath: "inset(0% 0% 0% 0% round 32px)" }}
+        animate={ready ? { clipPath: "inset(0% 0% 0% 0% round 32px)" } : undefined}
         transition={{ duration: 1.4, ease }}
         className="relative mx-auto h-[92vh] min-h-[640px] sm:h-[86vh] max-w-[1600px] overflow-hidden rounded-[32px]"
       >
-        <motion.img
-          src={img("1514282401047-d79a71a590e8", 2000)}
-          alt="Overwater villas above a turquoise lagoon"
-          style={{ scale: imgScale, y: imgY }}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <motion.div style={{ scale: imgScale, y: imgY }} className="absolute inset-0">
+          <Photo
+            src={img("1514282401047-d79a71a590e8")}
+            alt="Overwater villas above a turquoise lagoon"
+            sizes="100vw"
+            quality={45}
+            priority
+            critical
+            className="absolute inset-0"
+          />
+        </motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/10 to-ink/60" />
 
         <motion.div style={{ y: textY, opacity: textOpacity }} className="container-x relative flex h-full flex-col justify-center pb-24 text-white">
           <motion.span
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8, ease }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
+            transition={{ delay: 0.1, duration: 0.8, ease }}
             className="mb-6 inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm backdrop-blur-md ring-1 ring-white/25"
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-accent-400" />
@@ -46,16 +54,16 @@ export default function Hero() {
           </motion.span>
 
           <h1 className="max-w-4xl font-display text-[2.15rem] font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl xl:text-8xl">
-            <SplitText text="Explore the world," delay={0.6} />
+            <SplitText play={ready} text="Explore the world," delay={0.15} />
             <br />
-            <SplitText text="stay somewhere" delay={0.85} className="italic text-brand-200" />
-            <SplitText text="unforgettable." delay={1.05} />
+            <SplitText play={ready} text="stay somewhere" delay={0.4} className="italic text-brand-200" />
+            <SplitText play={ready} text="unforgettable." delay={0.6} />
           </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.3, duration: 0.8, ease }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
+            transition={{ delay: 0.85, duration: 0.8, ease }}
             className="mt-6 max-w-xl text-base text-white/85 sm:text-lg"
           >
             From lagoon villas to Alpine lodges — find the perfect hotel, compare rooms, and book in under two minutes.
@@ -63,8 +71,8 @@ export default function Hero() {
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.45, duration: 0.8, ease }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
+            transition={{ delay: 1, duration: 0.8, ease }}
             className="mt-8 flex flex-wrap items-center gap-4"
           >
             <a href="#popular" className="btn-accent px-7 py-4 text-base">Start exploring</a>
@@ -81,8 +89,8 @@ export default function Hero() {
         {/* floating glass cards */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.6, duration: 0.9, ease }}
+          animate={ready ? { opacity: 1, x: 0 } : undefined}
+          transition={{ delay: 1.15, duration: 0.9, ease }}
           className="absolute right-8 top-32 hidden xl:block"
         >
           <motion.div
@@ -91,8 +99,7 @@ export default function Hero() {
             className="w-64 rounded-2xl bg-white/15 p-4 text-white ring-1 ring-white/25 backdrop-blur-xl"
           >
             <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img("1533105079780-92b9be482077", 200)} alt="" className="h-14 w-14 rounded-xl object-cover" />
+              <Photo src={img("1533105079780-92b9be482077")} alt="" sizes="56px" className="relative h-14 w-14 rounded-xl" />
               <div>
                 <p className="text-sm font-semibold">Caldera Cliff Suites</p>
                 <p className="flex items-center gap-1 text-xs text-white/75">
@@ -109,8 +116,8 @@ export default function Hero() {
 
         <motion.div
           initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.8, duration: 0.9, ease }}
+          animate={ready ? { opacity: 1, x: 0 } : undefined}
+          transition={{ delay: 1.35, duration: 0.9, ease }}
           className="absolute bottom-36 right-24 hidden xl:block"
         >
           <motion.div
@@ -131,8 +138,8 @@ export default function Hero() {
 
       <motion.div
         initial={{ opacity: 0, y: 60 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 1, ease }}
+        animate={ready ? { opacity: 1, y: 0 } : undefined}
+        transition={{ delay: 0.75, duration: 1, ease }}
         className="container-x relative z-10 -mt-16"
       >
         <SearchBar />

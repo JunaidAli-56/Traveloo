@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import HotelCard from "@/components/HotelCard";
+import Photo from "@/components/Photo";
 import { Reveal, SplitText } from "@/components/Reveal";
 import { isoDate, nightsBetween } from "@/lib/bookings";
 import { hotels, type Hotel } from "@/lib/data";
@@ -101,7 +102,15 @@ export default function HotelDetail({ hotel }: { hotel: Hotel }) {
                 i === 0 ? "col-span-4 row-span-2 md:col-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : "hidden md:block"
               )}
             >
-              <motion.img src={src} alt={`${hotel.name} photo ${i + 1}`} className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+              <Photo
+                src={src}
+                alt={`${hotel.name} photo ${i + 1}`}
+                sizes={i === 0 || i === 3 ? "(min-width: 768px) 50vw, 100vw" : "25vw"}
+                priority={i === 0}
+                critical={i === 0}
+                className="absolute inset-0"
+                imgClassName="group-hover:scale-105"
+              />
               <span className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/15" />
               {i === 0 && (
                 <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold backdrop-blur">
@@ -152,8 +161,7 @@ export default function HotelDetail({ hotel }: { hotel: Hotel }) {
                         selected ? "shadow-xl shadow-brand-900/10 ring-2 ring-brand-600" : "ring-ink/5 hover:shadow-lg"
                       )}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={r.image} alt={r.name} className="h-44 w-full object-cover sm:h-auto sm:w-52" />
+                      <Photo src={r.image} alt={r.name} sizes="(min-width: 640px) 208px, 100vw" className="relative h-44 w-full sm:h-auto sm:w-52" />
                       <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
                         <div>
                           <h4 className="font-display text-xl font-semibold">{r.name}</h4>
@@ -296,6 +304,7 @@ export default function HotelDetail({ hotel }: { hotel: Hotel }) {
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
+            <span aria-hidden className="absolute h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-white" />
             <AnimatePresence mode="wait">
               <motion.img
                 key={lightbox}
@@ -305,7 +314,7 @@ export default function HotelDetail({ hotel }: { hotel: Hotel }) {
                 src={hotel.images[lightbox]}
                 alt=""
                 onClick={(e) => e.stopPropagation()}
-                className="max-h-[85vh] max-w-[90vw] rounded-2xl object-contain"
+                className="relative max-h-[85vh] max-w-[90vw] rounded-2xl object-contain"
                 transition={{ duration: 0.5, ease }}
               />
             </AnimatePresence>

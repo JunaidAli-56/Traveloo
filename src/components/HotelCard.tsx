@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Heart, MapPin, Star } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import Photo from "@/components/Photo";
 import type { Hotel } from "@/lib/data";
 import clsx from "clsx";
 
@@ -18,12 +19,13 @@ export default function HotelCard({ hotel, priority }: { hotel: Hotel; priority?
     >
       <Link href={`/hotels/${hotel.id}`} className="block">
         <div className="relative aspect-[4/3] overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Photo
             src={hotel.images[0]}
             alt={hotel.name}
-            loading={priority ? "eager" : "lazy"}
-            className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-smooth)] group-hover:scale-110"
+            priority={priority}
+            sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
+            className="absolute inset-0"
+            imgClassName="ease-[var(--ease-smooth)] group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-90" />
           {hotel.tag && (

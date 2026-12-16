@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BedDouble, CalendarDays, Luggage, MapPin, Trash2, Users } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import Photo from "@/components/Photo";
 import { SplitText } from "@/components/Reveal";
 import { cancelBooking, fmtDate, useBookings } from "@/lib/bookings";
 
@@ -32,8 +33,7 @@ export default function BookingsPage() {
               transition={{ duration: 0.6, delay: i * 0.06, ease }}
               className="flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-ink/5 md:flex-row"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={b.image} alt="" className="h-48 w-full object-cover md:h-auto md:w-64" />
+              <Photo src={b.image} alt="" sizes="(min-width: 768px) 256px, 100vw" className="relative h-48 w-full md:h-auto md:w-64" />
               <div className="flex flex-1 flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-accent-500">{b.id}</p>

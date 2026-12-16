@@ -91,6 +91,57 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Loading states */
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-sand);
+  transition: opacity 0.6s var(--ease-smooth), visibility 0s 0.6s;
+  /* If JavaScript never runs, lift the loader anyway. */
+  animation: intro-lift 0.6s 10s forwards;
+}
+.intro[data-done] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.intro-seen .intro {
+  display: none;
+}
+.intro-plane {
+  animation: spin 1.8s linear infinite;
+}
+.intro-bar {
+  transform-origin: left;
+  animation: intro-bar 2.5s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+}
+@keyframes intro-bar {
+  from { transform: scaleX(0.04); }
+  to { transform: scaleX(0.95); }
+}
+@keyframes intro-lift {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
